@@ -123,3 +123,12 @@ cat config/secrets.json
 - 将敏感明文文件放入对应目录
 - 执行 `git config core.hooksPath .githooks` 启用自动加密
 - 提交时自动生成 `.gpg` 文件并提交
+
+<!-- github-actions-workflows -->
+## GitHub Actions Workflows
+
+本仓库 `.github/workflows/` 下共有 **1** 个 workflow：
+
+| Workflow | 名称 | 触发 | Runner | 主要步骤 | 用到的 secrets / vars |
+|---|---|---|---|---|---|
+| `deploy.yml` | Deploy | push(branches=main); workflow_dispatch | ubuntu-latest | deploy: Checkout repo → Import GPG private key → Decrypt sensitive files → Run deployment | secrets: GPG_PASSPHRASE, GPG_PRIVATE_KEY |
